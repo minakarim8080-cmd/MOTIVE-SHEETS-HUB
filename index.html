@@ -302,7 +302,7 @@
   <div id="webhookModal" class="modal-backdrop">
     <div class="modal">
       <h3>إعداد رابط مزامنة Google Drive</h3>
-      <p>الصق رابط الـ Web App URL من Google Apps Script الذي يبدأ بـ https://script.google.com/macros/s/.../exec ليتم حفظه وتشغيل زر المزامنة فوراً:</p>
+      <p>الصق رابط الـ Web App URL كامل من Google Apps Script (يبدأ بـ https://script.google.com/macros/s/.../exec وينتهي بمفتاح k=...) ليتم حفظه وتشغيل زر المزامنة فوراً:</p>
       <input id="webhookInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
       <div class="modal-btns">
         <button class="btn btn-config" onclick="closeWebhookModal()">إلغاء</button>
@@ -316,7 +316,6 @@
   <script>
     const SUPABASE_URL = "https://yrnhdwjyxyevdkzushuv.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_2XyA6W50-rMNw6J7Ld5Uaw_WnqqkZJY";
-    const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbya2leo6eisZYq0cjnyCpwxSEUF5tJH30I95AfZnittxtYR7WnfnGPYKgBNBkDUuwpK/exec";
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let rows = [];
@@ -355,7 +354,7 @@
     }
 
     function getWebhookUrl() {
-      return (localStorage.getItem("motive_apps_script_webhook") || DEFAULT_WEBHOOK_URL || "").trim();
+      return (localStorage.getItem("motive_apps_script_webhook") || "").trim();
     }
 
     function openWebhookModal() {
@@ -586,3 +585,4 @@
   </script>
 </body>
 </html>
+
